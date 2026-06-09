@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Simple Tooltips
- * Plugin URI:  https://github.com/nicklewis/susty-simple-tooltips
+ * Plugin URI:  https://github.com/the-sustainabledev/simple-tooltips
  * Description: Simple, lightweight text-only tooltips via shortcode. Uses CSS Anchor Positioning with graceful fallback.
  * Version:     1.0.2
  * Author:      Nick Lewis
