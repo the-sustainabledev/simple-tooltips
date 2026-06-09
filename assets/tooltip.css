@@ -1,0 +1,115 @@
+/*
+ * Simple Tooltips — tooltip.css
+ * Uses CSS Anchor Positioning (Chrome/Edge 125+) with a transform-based
+ * fallback for browsers that do not yet support the spec (Firefox, Safari).
+ *
+ * All selectors are scoped to .sst-* to avoid conflicts with theme styles.
+ */
+
+/* ---------------------------------------------------------------------------
+   Trigger element
+   ------------------------------------------------------------------------- */
+
+.sst-trigger {
+  position: relative; /* Fallback containing block */
+  display: inline;
+  cursor: default;
+  text-decoration-color: inherit;
+  text-decoration-thickness: 2px;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------------------
+   Tooltip element — shared base styles
+   ------------------------------------------------------------------------- */
+
+.sst-tooltip {
+  /* Layout */
+  display: inline-block;
+  max-width: 18rem;
+  padding: 0.5rem 0.75rem;
+  width: max-content;
+
+  /* Appearance */
+  background-color: #551511;
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  border-radius: 5px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
+
+  /* Hidden by default */
+  opacity: 0;
+  transform: translateY(3px);
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform .2s ease-out;
+
+  /* Ensure tooltip text never inherits underline from trigger */
+  text-decoration: none;
+}
+
+/* Visible state — toggled by JavaScript */
+.sst-tooltip.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* ---------------------------------------------------------------------------
+   CSS Anchor Positioning (Chrome / Edge 125+)
+   Uses @supports to keep this block invisible to non-supporting browsers.
+   ------------------------------------------------------------------------- */
+
+@supports (anchor-name: --x) {
+
+  .sst-tooltip {
+    /* Remove from normal flow so the browser can position it freely */
+    position: absolute;
+    margin: 0;
+
+    /* Default: above the trigger, horizontally centred */
+    position-area: top span-all;
+    margin-block-end: .25rem; /* gap between tooltip and trigger */
+
+    /* Fallback: flip below when there is no room above */
+    position-try-fallbacks: flip-block;
+
+    /* Hide when the anchor scrolls out of the viewport */
+    position-visibility: anchors-visible;
+  }
+
+  /* The trigger no longer needs to be a containing block */
+  .sst-trigger {
+    position: static;
+  }
+
+}
+
+/* ---------------------------------------------------------------------------
+   Non-supporting browsers fallback
+   (position: absolute relative to .sst-trigger as containing block)
+   ------------------------------------------------------------------------- */
+
+@supports not (anchor-name: --x) {
+
+  .sst-tooltip {
+    position: absolute;
+    bottom: calc(100% + .25rem);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+  }
+
+}
+
+/* ---------------------------------------------------------------------------
+   Reduced-motion preference — skip the opacity transition
+   ------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .sst-tooltip {
+    transition: none;
+  }
+}
