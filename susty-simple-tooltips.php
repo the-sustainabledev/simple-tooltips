@@ -5,6 +5,7 @@
  * Description: Simple, lightweight text-only tooltips via shortcode. Uses CSS Anchor Positioning with graceful fallback.
  * Version:     1.0.2
  * Author:      Nick Lewis
+ * Author URI:  https://nicklewis.dev
  * License:     GPL-3.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain: susty-simple-tooltips
